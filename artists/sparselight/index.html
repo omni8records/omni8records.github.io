@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../../Resources/Omni8RecordsSymbol.png">
+  <title>Sparse Light | Artist</title>
+  <meta name="description"
+    content="Sparse Light is an independent artist project emerging from the Omni8 Records music workshop.">
+
+  <style>
+    :root {
+      --page-background: #f7f5f0;
+      --card-background: #fffaf0;
+      --text: #2f2b25;
+      --muted-text: #6f685d;
+      --quiet-text: #8a8174;
+      --line: #cfc7b8;
+      --link: #3d6b68;
+      --agr-yellow: #dca90f;
+      --agr-red: #2f7a74;
+      --shadow: 0 8px 25px rgba(47, 43, 37, 0.10);
+      --small-shadow: 0 4px 14px rgba(47, 43, 37, 0.07);
+      --glass: rgba(255, 250, 240, 0.55);
+      --glass-border: rgba(207, 199, 184, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, Helvetica, sans-serif;
+      background: var(--page-background);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Slow rotating gradient behind everything */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -40%;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(220, 169, 15, 0.07), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(77, 95, 122, 0.06), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(184, 58, 48, 0.04), transparent 55%);
+      animation: bg-drift 40s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes bg-drift {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+
+      50% {
+        transform: rotate(180deg) scale(1.06);
+      }
+
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      transition: color 0.2s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid rgba(77, 95, 122, 0.35);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 1000;
+      padding: 10px 14px;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 0 0 6px 6px;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .page {
+      width: min(1040px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 60px;
+    }
+
+    .records-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: var(--muted-text);
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .records-link::before {
+      content: "←";
+      font-size: 1.1rem;
+    }
+
+    .records-link:hover,
+    .records-link:focus-visible {
+      color: var(--link);
+      text-decoration: underline;
+      transform: translateX(-2px);
+    }
+
+    .site-header {
+      text-align: center;
+    }
+
+    .site-banner {
+      display: block;
+      width: 94%;
+      margin: 12px auto 0;
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgba(47, 43, 37, 0.14);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .site-banner:hover {
+      transform: translateY(-3px) scale(1.005);
+      box-shadow: 0 18px 48px rgba(47, 43, 37, 0.18);
+    }
+
+    .site-title {
+      margin: 42px 0 0;
+      font-size: clamp(2.2rem, 6vw, 3.9rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--text) 0%, #5a4f3f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .title-accent {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      width: 96px;
+      margin: 16px auto 0;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 0.85;
+      }
+    }
+
+    .title-accent::before,
+    .title-accent::after {
+      content: "";
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      transform: rotate(-4deg);
+    }
+
+    .title-accent::before {
+      width: 56px;
+      background: var(--agr-yellow);
+    }
+
+    .title-accent::after {
+      width: 32px;
+      background: var(--agr-red);
+      transform: rotate(5deg);
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: var(--muted-text);
+    }
+
+    .motto {
+      margin: 12px 0 0;
+      font-size: 1.02rem;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    main {
+      display: block;
+    }
+
+    section {
+      margin-top: 56px;
+      padding-top: 34px;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 26px;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #7a7165;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    .introduction {
+      text-align: center;
+    }
+
+    .intro-text {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+
+    .intro-text p {
+      margin-bottom: 16px;
+    }
+
+    .artist-quote {
+      max-width: 660px;
+      margin: 36px auto 0;
+      padding: 26px 30px;
+      background: var(--glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-left: 4px solid var(--agr-yellow);
+      border-radius: 4px 12px 12px 4px;
+      color: #5f574d;
+      font-style: italic;
+      box-shadow: var(--small-shadow);
+    }
+
+    .artist-quote p {
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+
+    .artist-quote footer {
+      color: var(--quiet-text);
+      font-size: 0.95rem;
+      font-style: normal;
+    }
+
+    .workshop-figure {
+      margin: 0;
+    }
+
+    .workshop-figure img {
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(47, 43, 37, 0.14);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .workshop-figure img:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 52px rgba(47, 43, 37, 0.18);
+    }
+
+    .workshop-copy {
+      max-width: 820px;
+      margin: 30px auto 0;
+      text-align: center;
+      font-size: 1.06rem;
+    }
+
+    .workshop-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .release-carousel {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .release-slider {
+      display: flex;
+      flex-direction: row-reverse;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      gap: 20px;
+      padding: 8px 4px 20px;
+    }
+
+    .release-hint {
+      color: var(--agr-yellow);
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin: -4px 0 28px;
+      animation: hint-blink 1.8s infinite ease-in-out;
+    }
+
+    .release-card {
+      scroll-snap-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: var(--small-shadow);
+      border-radius: 14px;
+      overflow: hidden;
+      flex: 0 0 clamp(230px, 72vw, 320px);
+      min-width: clamp(230px, 72vw, 320px);
+      background: var(--card-background);
+    }
+
+    .release-card:focus-visible {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: var(--shadow);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .release-card:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: var(--shadow);
+      }
+    }
+
+    .modal-cover {
+      display: block;
+      width: 250px;
+      height: 250px;
+      margin: 0 auto 15px;
+      border-radius: 10px;
+      box-shadow: var(--small-shadow);
+    }
+
+    @media (min-width: 721px) {
+      #media-modal:has(audio) {
+        width: 480px;
+        max-width: 80vw;
+      }
+
+      .modal-cover {
+        width: 320px;
+        height: 320px;
+      }
+    }
+
+    .slider-button {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card-background);
+      color: var(--text);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--small-shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .slider-button:hover,
+    .slider-button:focus-visible {
+      border-color: var(--agr-yellow);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .slider-button:focus-visible {
+      outline: 3px solid rgba(220, 169, 15, 0.28);
+      outline-offset: 3px;
+    }
+
+    .release-cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .release-card:hover .release-cover {
+      transform: scale(1.04);
+    }
+
+    .release-copy {
+      padding: 22px;
+    }
+
+    .release-meta {
+      margin: 7px 0 0;
+      color: var(--muted-text);
+      font-size: 0.95rem;
+    }
+
+    .release-description {
+      margin: 16px 0 0;
+    }
+
+    .platform-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .platform-link {
+      display: inline-block;
+      min-width: 116px;
+      padding: 11px 18px;
+      border: 1px solid var(--link);
+      border-radius: 999px;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .platform-link:hover,
+    .platform-link:focus-visible {
+      background: rgba(77, 95, 122, 0.08);
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: var(--small-shadow);
+    }
+
+    .contact-card {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 30px;
+      background: var(--glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      box-shadow: var(--small-shadow);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card p {
+      margin-bottom: 12px;
+    }
+
+    .contact-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 1.08rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .site-footer {
+      margin-top: 64px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--quiet-text);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin-bottom: 10px;
+    }
+
+    .footer-navigation {
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 22px, 1040px);
+        padding-top: 12px;
+      }
+
+      .site-banner {
+        border-radius: 10px;
+      }
+
+      section {
+        margin-top: 42px;
+        padding-top: 26px;
+      }
+
+      .slider-button {
+        display: none;
+      }
+
+      .release-carousel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .release-slider {
+        width: 100%;
+        gap: 16px;
+        margin-inline: 0;
+      }
+
+      .release-card {
+        flex: 0 0 clamp(230px, 72vw, 320px);
+        min-width: clamp(230px, 72vw, 320px);
+      }
+    }
+
+    @media (max-width: 430px) {
+      .artist-quote {
+        padding: 20px;
+      }
+
+      .release-copy {
+        padding: 19px;
+      }
+    }
+
+    @media (min-width: 721px) {
+      .release-card {
+        width: 320px;
+      }
+    }
+
+    @keyframes hint-blink {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: translateY(-2px);
+      }
+    }
+
+    dialog {
+      border: none;
+      border-radius: 16px;
+      padding: 22px;
+      background: var(--card-background);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      max-width: 90vw;
+      max-height: 85vh;
+      animation: modal-in 0.25s ease;
+    }
+
+    @keyframes modal-in {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    dialog::backdrop {
+      background: rgba(20, 18, 15, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    dialog video {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      clear: both;
+      border-radius: 10px;
+    }
+
+    #close-btn {
+      float: right;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--muted-text);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    #close-btn:hover {
+      color: var(--text);
+      transform: rotate(90deg);
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page">
+    <a class="records-link" href="../../">Omni8 Records</a>
+
+    <header class="site-header">
+      <img src="./Resources/BannerSL.jpg" alt="" class="site-banner">
+
+      <h1 class="site-title">Sparse Light</h1>
+      <div class="title-accent" aria-hidden="true"></div>
+      <p class="subtitle">An artist project from Omni8 Records</p>
+      <p class="motto">Music discovered somewhere between intention and accident</p>
+    </header>
+
+    <main id="main-content">
+      <section class="introduction" aria-labelledby="introduction-title">
+        <h2 id="introduction-title">The Artist</h2>
+
+        <div class="intro-text">
+          <p>
+            Sparse Light is a quiet corner of the Omni8 Records workshop —
+            dedicated to unhurried melodies, ambient textures, and small
+            glimpses of light in the dark.
+          </p>
+
+          <p>
+            Here, space matters just as much as sound. Every piece is an
+            attempt to strip away unnecessary noise and leave room for
+            reflection.
+          </p>
+
+          <p>Sparse Light is still taking shape.</p>
+
+          <p>So is this page.</p>
+        </div>
+
+        <blockquote class="artist-quote">
+          <p>“Less noise, more room to breathe.”</p>
+          <footer>— Notes from the Sparse Light sessions</footer>
+        </blockquote>
+      </section>
+
+      <section aria-labelledby="workshop-title">
+        <h2 id="workshop-title">Approach &amp; Sound</h2>
+
+        <div class="workshop-copy">
+          <p>
+            I treat songs as places to linger rather than products to
+            manufacture.
+          </p>
+
+          <p>
+            Modern tools and AI may enter the room, but listening, restraint,
+            and human curiosity decide what stays.
+          </p>
+
+          <p>
+            I welcome silence, subtle contrast, warm reflections — and the
+            quiet moments that surface when nothing is rushed.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="releases-title">
+        <h2 id="releases-title">Releases</h2>
+        <p class="release-hint">Click a cover to preview the release</p>
+        <div class="release-carousel">
+          <button class="slider-button slider-prev" type="button" aria-label="Previous release">&lsaquo;</button>
+
+          <div class="release-slider" id="release-slider" tabindex="0" aria-label="Sparse Light releases">
+
+            <article class="release-card" data-type="audio" data-src="./Media/Silence-Clip.mp3">
+              <img src="./Resources/Silence.png" alt="Cover artwork for Silence by Sparse Light" class="release-cover">
+
+              <div class="release-copy">
+                <h3>Silence</h3>
+                <p class="release-meta">Single · Sparse Light · 2026</p>
+                <p class="release-description">
+                  The debut release from Sparse Light — an unhurried exploration of space, stillness, and subtle
+                  resonance.
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+          <button class="slider-button slider-next" type="button" aria-label="Next release">&rsaquo;</button>
+        </div>
+        <dialog id="media-modal">
+          <button id="close-btn" aria-label="Close preview">Close &times;</button>
+          <div id="modal-innhold"></div>
+        </dialog>
+      </section>
+
+      <section aria-labelledby="listen-title">
+        <h2 id="listen-title">Listen</h2>
+
+        <nav aria-label="Listen to Sparse Light on streaming services">
+          <ul class="platform-links">
+            <li>
+              <a class="platform-link" href="https://open.spotify.com/artist/3Cs9IJZeG3Ze5hyRxlG1fN" target="_blank"
+                rel="noopener noreferrer">Spotify</a>
+            </li>
+
+            <li>
+              <a class="platform-link" href="https://www.youtube.com/@SparseLight" target="_blank"
+                rel="noopener noreferrer" aria-label="Sparse Light on YouTube">YouTube</a>
+            </li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="reference-comments" aria-labelledby="references-title">
+        <h2 id="references-title">Elsewhere</h2>
+
+        <p>
+          Official streaming releases are currently distributed to YouTube's
+          auto-generated
+          <a href="https://www.youtube.com/channel/UC2VJRhVbIhy2xVvWP-Oj0dQ" target="_blank" rel="noopener noreferrer">
+            Sparse Light – Topic channel</a>, which is in the process of being merged with the main artist channel.
+        </p>
+        <p>
+          Other references are intentionally left open for now and will be added
+          as the project grows.
+        </p>
+      </section>
+
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+
+        <div class="contact-card">
+          <p>
+            Sparse Light is an artist project from the Omni8 Records workshop.
+          </p>
+
+          <p>
+            For artist, release and verification enquiries:
+          </p>
+
+          <p>
+            <a class="contact-email" href="mailto:omni8records@gmail.com">omni8records@gmail.com</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <nav class="footer-navigation" aria-label="Related site">
+        <a href="../../">Return to Omni8 Records</a>
+      </nav>
+
+      <p>Sparse Light · Work in progress</p>
+      <p>&copy; 2026 Omni8 Records</p>
+    </footer>
+  </div>
+
+
+
+
+  <script>
+    const releaseSlider = document.getElementById("release-slider");
+    const previousRelease = document.querySelector(".slider-prev");
+    const nextRelease = document.querySelector(".slider-next");
+
+    // Start karusellen helt til venstre (nyeste release)
+    requestAnimationFrame(() => {
+      releaseSlider.scrollLeft =
+        releaseSlider.clientWidth - releaseSlider.scrollWidth;
+    });
+
+    function releaseStep() {
+      const card = releaseSlider.querySelector(".release-card");
+      const gap = 20;
+      return card ? card.getBoundingClientRect().width + gap : 320;
+    }
+
+    previousRelease.addEventListener("click", () => {
+      releaseSlider.scrollBy({ left: -releaseStep(), behavior: "smooth" });
+    });
+
+    nextRelease.addEventListener("click", () => {
+      releaseSlider.scrollBy({ left: releaseStep(), behavior: "smooth" });
+    });
+    // 1. Get the shared DOM elements
+    const alleKort = document.querySelectorAll('.release-card');
+    const modalen = document.getElementById('media-modal');
+    const modalInnhold = document.getElementById('modal-innhold');
+    const lukkKnapp = document.getElementById('close-btn');
+
+    // 2. Iterate through all release cards
+    for (const kort of alleKort) {
+
+      kort.addEventListener('click', function () {
+        // Read the media attributes for the selected card
+        const filType = kort.getAttribute('data-type');
+        const filKilde = kort.getAttribute('data-src');
+
+        // Clear previous modal content
+        modalInnhold.innerHTML = '';
+
+        // Select the media renderer based on file type
+        if (filType === 'video') {
+          // Create a video element for 9:16 MP4
+          modalInnhold.innerHTML = `
+        <video id="aktiv-spiller" controls  controlsList="nodownload" playsinline autoplay>
+          <source src="${filKilde}" type="video/mp4">
+        </video>
+      `;
+        } else if (filType === 'audio') {
+          // Create an audio element for MP3 and show the cover in the modal
+          const bildeSrc = kort.querySelector('img').src;
+          modalInnhold.innerHTML = `
+        <img src="${bildeSrc}" class="modal-cover">
+        <audio id="aktiv-spiller" controls  controlsList="nodownload" autoplay style="width: 100%;">
+          <source src="${filKilde}" type="audio/mpeg">
+        </audio>
+      `;
+        }
+
+        // Set the initial volume for the active player
+        const spiller = document.getElementById('aktiv-spiller');
+        if (spiller) spiller.volume = 0.56;
+
+        // Open the native modal dialog
+        modalen.showModal();
+      });
+    }
+
+    // 3. Close the modal and stop active media
+    lukkKnapp.addEventListener('click', () => {
+      modalen.close();
+      modalInnhold.innerHTML = ''; // Remove the player so playback stops completely
+    });
+
+    // Also clear the player when <dialog> is closed with Esc
+    modalen.addEventListener('cancel', () => {
+      modalInnhold.innerHTML = '';
+    });
+
+
+  </script>
+
+</body>
+
+</html>

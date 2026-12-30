@@ -786,6 +786,24 @@
 
     }
 
+    /* Space between the artist cards */
+    .artist-card+.artist-card {
+      margin-top: 24px;
+    }
+
+    /* Sparse Light  */
+    .sparse-pointer-arrow .arrow-main {
+      fill: #2f7a74;
+    }
+
+    .sparse-pointer-arrow .crumb-red {
+      fill: #2f7a74;
+    }
+
+    .sparse-pointer-arrow .crumb-yellow {
+      fill: #dca90f;
+    }
+
     /* Border Animation*/
     @keyframes rainbowBorder {
       0% {
@@ -1300,11 +1318,9 @@
         </div>
       </dialog>
 
-      <section aria-labelledby="artists-title">
+      < <section aria-labelledby="artists-title">
 
         <h2 id="artists-title">Artists</h2>
-
-
 
         <article class="artist-card">
 
@@ -1322,8 +1338,6 @@
 
           </div>
 
-
-
           <div class="artist-action">
 
             <div class="artist-pointer" aria-hidden="true">
@@ -1336,53 +1350,26 @@
 
               </p>
 
-
-
-              <!-- A normal, broad arrow pointing down-right.
-
-                   Only the tail dissolves into small red/yellow circles. -->
-
               <svg class="artist-pointer-arrow" viewBox="0 0 170 95" xmlns="http://www.w3.org/2000/svg">
 
-                <!-- dissolved tail -->
-
                 <circle class="crumb-red" cx="7" cy="22" r="5.2" />
-
                 <circle class="crumb-yellow" cx="16" cy="13" r="3.8" />
-
                 <circle class="crumb-red" cx="19" cy="29" r="3.2" />
-
                 <circle class="crumb-yellow" cx="5" cy="37" r="2.8" />
-
                 <circle class="crumb-red" cx="27" cy="19" r="2.5" />
 
-
-
-                <!-- ordinary broad arrow, pointing down-right -->
-
                 <path class="arrow-main" d="M 25 19
-
                      L 101 54
-
                      L 108 37
-
                      L 158 82
-
                      L 93 89
-
                      L 99 71
-
                      L 20 35
-
                      Z" />
 
               </svg>
 
             </div>
-
-
-
-            <!-- Adjust this path if the artist site uses another folder or address. -->
 
             <a class="button-link" href="./artists/omni8/">
 
@@ -1394,72 +1381,131 @@
 
         </article>
 
-      </section>
-
-      <section aria-labelledby="alm-title">
-
-
-
-        <h2 id="alm-title">Asset and Liability Management</h2>
-
-
-
         <article class="artist-card">
-
-
 
           <div>
 
-            <h3>Container No. 8</h3>
-
-
+            <h3>Sparse Light</h3>
 
             <p>
 
-              (Random Pickup / Selective Recycling)
+              Quiet frequencies, unhurried melodies, and small glimpses of light in the dark.
+
+              Minimalist, ambient, and reflective soundscapes from the workshop.
 
             </p>
 
           </div>
 
-
-
           <div class="artist-action">
-
-
 
             <div class="artist-pointer" aria-hidden="true">
 
-
-
               <p class="artist-pointer-text">
 
-                INSIDE
+                QUIET FREQUENCIES?
 
-                <span>CONTAINER NO. 8</span>
+                <span>SPARSE LIGHT IS THIS WAY</span>
 
               </p>
 
-
-
-              <svg class="artist-pointer-arrow container-pointer-arrow" viewBox="0 0 170 95"
+              <svg class="artist-pointer-arrow sparse-pointer-arrow" viewBox="0 0 170 95"
                 xmlns="http://www.w3.org/2000/svg">
 
-
-
                 <circle class="crumb-red" cx="7" cy="22" r="5.2" />
-
                 <circle class="crumb-yellow" cx="16" cy="13" r="3.8" />
-
                 <circle class="crumb-red" cx="19" cy="29" r="3.2" />
-
                 <circle class="crumb-yellow" cx="5" cy="37" r="2.8" />
-
                 <circle class="crumb-red" cx="27" cy="19" r="2.5" />
 
-
-
                 <path class="arrow-main" d="M 25 19
+                     L 101 54
+                     L 108 37
+                     L 158 82
+                     L 93 89
+                     L 99 71
+                     L 20 35
+                     Z" />
+
+              </svg>
+
+            </div>
+
+            <a class="button-link" href="./artists/sparselight/">
+
+              Visit Sparse Light
+
+            </a>
+
+          </div>
+
+        </article>
+
+        </section>
+        <section aria-labelledby="alm-title">
+
+
+
+          <h2 id="alm-title">Asset and Liability Management</h2>
+
+
+
+          <article class="artist-card">
+
+
+
+            <div>
+
+              <h3>Container No. 8</h3>
+
+
+
+              <p>
+
+                (Random Pickup / Selective Recycling)
+
+              </p>
+
+            </div>
+
+
+
+            <div class="artist-action">
+
+
+
+              <div class="artist-pointer" aria-hidden="true">
+
+
+
+                <p class="artist-pointer-text">
+
+                  INSIDE
+
+                  <span>CONTAINER NO. 8</span>
+
+                </p>
+
+
+
+                <svg class="artist-pointer-arrow container-pointer-arrow" viewBox="0 0 170 95"
+                  xmlns="http://www.w3.org/2000/svg">
+
+
+
+                  <circle class="crumb-red" cx="7" cy="22" r="5.2" />
+
+                  <circle class="crumb-yellow" cx="16" cy="13" r="3.8" />
+
+                  <circle class="crumb-red" cx="19" cy="29" r="3.2" />
+
+                  <circle class="crumb-yellow" cx="5" cy="37" r="2.8" />
+
+                  <circle class="crumb-red" cx="27" cy="19" r="2.5" />
+
+
+
+                  <path class="arrow-main" d="M 25 19
 
                L 101 54
 
@@ -1477,7 +1523,19 @@
 
 
 
-              </svg>
+                </svg>
+
+
+
+              </div>
+
+
+
+              <a class="button-link" href="./container8/">
+
+                Open Container
+
+              </a>
 
 
 
@@ -1485,55 +1543,43 @@
 
 
 
-            <a class="button-link" href="./container8/">
-
-              Open Container
-
-            </a>
+          </article>
 
 
 
-          </div>
-
-
-
-        </article>
-
-
-
-      </section>
+        </section>
 
 
 
 
 
-      <section class="contact" aria-labelledby="contact-title">
+        <section class="contact" aria-labelledby="contact-title">
 
-        <h2 id="contact-title">Contact</h2>
-
-
-
-        <address>
-
-          <p>Questions, musical footprints or unexpected ideas:</p>
+          <h2 id="contact-title">Contact</h2>
 
 
 
-          <!-- Replace CONTACT_EMAIL_HERE in both places below. -->
+          <address>
 
-          <p>
+            <p>Questions, musical footprints or unexpected ideas:</p>
 
-            <a class="contact-email" href="mailto:omni8records@gmail.com">
 
-              omni8records@gmail.com
 
-            </a>
+            <!-- Replace CONTACT_EMAIL_HERE in both places below. -->
 
-          </p>
+            <p>
 
-        </address>
+              <a class="contact-email" href="mailto:omni8records@gmail.com">
 
-      </section>
+                omni8records@gmail.com
+
+              </a>
+
+            </p>
+
+          </address>
+
+        </section>
 
     </main>
 
